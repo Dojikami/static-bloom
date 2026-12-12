@@ -10,3 +10,4 @@
 /.vscode/
 /.idea/
 /verification.local.log
+/.playwright-mcp/

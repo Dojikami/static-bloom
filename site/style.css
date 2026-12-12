@@ -1,0 +1,210 @@
+:root {
+  color-scheme: dark;
+  --ink: #070d19;
+  --panel: #0d1728;
+  --ice: #edfbff;
+  --muted: #a4b8ce;
+  --gold: #ffda40;
+  --cyan: #42fff2;
+  --pink: #ff629d;
+  --line: #25374f;
+  font: 17px/1.55 "Segoe UI", system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--ice);
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol, dd, dl, ul { margin: 0 }
+a { color: var(--cyan); text-underline-offset: .2em }
+a:hover { color: var(--gold) }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px }
+[hidden] { display: none !important }
+[id] { scroll-margin-top: 24px }
+:target:is(article, dl div) { outline: 2px solid var(--gold); outline-offset: 3px }
+.skip { position: absolute; left: -100vw; padding: 12px; background: var(--ink) }
+.skip:focus { left: 0; z-index: 2 }
+.wrap, body:not(.index) .content { width: min(90%, 1160px); margin-inline: auto }
+h1, h2, h3, .brand { font-weight: 850; letter-spacing: -.04em; line-height: 1.1 }
+h1 { font-size: clamp(2.5rem, 5vw, 4.4rem) }
+h2 { font-size: clamp(1.65rem, 3vw, 2.3rem) }
+h3 { font-size: 1.25rem }
+p { max-width: 70ch; color: #c5d7e9 }
+strong { color: var(--ice) }
+small, .meta, footer, #result { font-size: .87rem; color: var(--muted) }
+svg, img { display: block }
+header { background: #070d19; border-bottom: 1px solid var(--line) }
+header .wrap, header nav, .brand, footer .wrap, .section-head, .tools, .jump, .filters { display: flex; align-items: center }
+header .wrap { min-height: 76px; justify-content: space-between; gap: 1.2rem }
+header a, .strip a, .jump a, .section-head a, footer a { text-decoration: none }
+header a { color: #c2d1e1; font-size: .95rem; font-weight: 600; white-space: nowrap }
+.brand { color: var(--ice); gap: 10px; font-size: 1.35rem }
+.brand img { image-rendering: pixelated }
+header nav { gap: clamp(.9rem, 2.2vw, 2.1rem) }
+header nav a { padding: 1.45rem 0; position: relative }
+header nav a[aria-current] { color: var(--gold) }
+header nav a[aria-current]::after { content: ""; background: currentColor; position: absolute; inset: auto 0 0; height: 3px }
+.releases { color: var(--cyan) }
+.releases span { margin-left: .18em }
+.hero {
+  background: linear-gradient(90deg, #050c19 0%, transparent 54%), url(title.png) right 32% / cover no-repeat;
+  border-bottom: 1px solid #384056;
+}
+.hero .wrap { padding-block: clamp(55px, 6vw, 110px); display: grid; justify-items: start }
+.hero h1 { width: min(38vw, 465px); margin-left: -.27rem }
+.hero h1 img { width: 100%; height: auto }
+.hero p { max-width: min(43%, 445px); font-size: 1.14rem; line-height: 1.5; color: var(--ice); margin: 1.5rem 0 1.7rem; text-shadow: 0 1px 5px var(--ink) }
+.download {
+  display: inline-flex; align-items: center; gap: .72rem; background: var(--gold); color: var(--ink);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  padding: .9rem 1.5rem; text-decoration: none; font-weight: 800; font-size: 1.1rem;
+}
+.download:hover, .download:focus-visible { background: var(--cyan); color: var(--ink) }
+.meta { margin-top: .75rem; color: #ccdbe8; display: flex; flex-wrap: wrap; gap: .3rem 1rem }
+.pick { padding-block: 2.7rem 3.3rem }
+.section-head, .tools { justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+.section-head a { font-weight: 650; font-size: .94rem }
+.strip { margin-top: 1.6rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: .65rem }
+.strip a, .portrait {
+  --wash: color-mix(in srgb, var(--accent) 16%, var(--ink));
+  background: linear-gradient(160deg, var(--wash), var(--panel) 70%);
+  display: grid; justify-items: center; align-items: center;
+}
+.strip a { border-bottom: 3px solid var(--accent); padding: 1.1rem 0 .85rem }
+.strip strong { font-weight: 800; font-size: 1.15rem }
+.sprite, .gun { overflow: hidden; image-rendering: pixelated; width: 100% }
+.strip .sprite { width: 85%; height: clamp(90px, 10vw, 135px); margin-bottom: .6rem; transition: transform .16s }
+.strip a:hover .sprite, .strip a:focus-visible .sprite { transform: translateY(-6px) }
+.strip a:hover strong, .strip a:focus-visible strong { color: var(--accent) }
+.start { display: grid; gap: 5%; grid-template-columns: 1fr 1.12fr; border-top: 1px solid var(--line); padding-top: 3rem }
+.start p { margin-block: 1rem }
+.start img { width: 100%; height: auto }
+.keys, .gear dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4rem }
+.keys div { display: flex; justify-content: space-between; gap: .3rem; font-size: .92rem; padding: .5rem 0; border-bottom: 1px solid var(--line) }
+.keys dd { color: var(--gold); font-weight: 650 }
+.heading { padding-top: 3rem }
+.heading h1::before { content: ""; display: inline-block; width: .18em; height: .72em; margin-right: .3em; background: var(--gold); transform: skew(-12deg) }
+.intro { margin: 1rem 0 2rem; font-size: 1.08rem }
+.roster, .weapons-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem }
+.runner, .arm { display: grid; background: var(--panel); border-top: 3px solid var(--accent); grid-template-columns: 36% 1fr; gap: 1.25rem; padding: 1.2rem; align-items: center }
+.runner .portrait { align-self: stretch; padding: .8rem .3rem; gap: .7rem }
+.runner .sprite { height: 145px }
+.runner h2, .arm h2 { font-size: 1.75rem; margin: .15rem 0 .45rem }
+.runner small, .arm small { color: var(--accent); font-weight: 650 }
+.runner ul { list-style: none; padding: 0; color: #c5d7e9; margin-top: .6rem; font-size: .93rem }
+.tip, .arm dl { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: .9rem; font-size: .95rem }
+.tools, .jump, .filters { gap: .6rem; flex-wrap: wrap }
+.tools { margin-bottom: .65rem }
+.tools label { color: var(--muted) }
+button, input, select, .jump a {
+  font: inherit; font-size: .95rem; color: var(--ice); background: var(--panel); border: 1px solid #3f5875; border-radius: 3px;
+  padding: .53rem 1rem; min-height: 44px;
+}
+button, select { cursor: pointer }
+select { margin-left: .4rem }
+button:hover, .jump a:hover { border-color: var(--cyan); color: var(--cyan) }
+button[aria-pressed=true] { background: var(--gold); color: var(--ink); font-weight: 700; border-color: var(--gold) }
+input::placeholder { color: var(--muted) }
+#result:not(:empty) { margin-block: .8rem }
+.arm { grid-template-columns: 33% 1fr; gap: .8rem }
+.gun { width: 118%; margin-left: -9% }
+.arm p { font-size: .95rem }
+.arm dl { display: grid; grid-template-columns: 1.3fr 1fr .65fr }
+.arm dd { font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 700 }
+.arm dt { color: var(--muted); font-size: .88rem }
+.gear, .waves section { margin-top: 2.6rem }
+.gear>p { margin: .65rem 0 1rem }
+.gear dl { gap: 0 2.4rem }
+.gear dl div { display: grid; grid-template-columns: 31% 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line) }
+.gear dt { color: var(--cyan); font-weight: 700 }
+.gear dd { color: #c5d7e9 }
+#cyberware dt { color: var(--pink) }
+#cores dt, #chips dt { color: var(--gold) }
+.districts, .foes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem }
+.districts h2 { font-size: 1.45rem; color: var(--gold) }
+.districts ol { margin-top: .8rem; padding: 0 }
+.districts li { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--line); padding: .8rem 0 }
+.districts b { color: var(--muted); font-weight: 500 }
+.districts small { display: block }
+.districts span { margin-left: auto; white-space: nowrap; color: var(--gold) }
+.foes { margin-top: 1.25rem; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.foes article { display: grid; grid-template-columns: 100px 1fr; align-items: center; gap: 1.15rem; background: var(--panel); padding: 1.15rem }
+.foes p { font-size: .93rem; margin-top: .4rem }
+#bosses .foes { grid-template-columns: repeat(3,minmax(0,1fr)) }
+#bosses article { display: block; border-top: 3px solid var(--pink) }
+#bosses .sprite { height: 148px; margin-bottom: 1rem }
+footer { border-top: 1px solid var(--line); margin-top: 4rem }
+footer .wrap { flex-wrap: wrap; gap: .8rem 1.5rem; padding-block: 1.8rem }
+footer span { margin-right: auto }
+
+@media (min-width: 1800px) {
+  .hero { background-size: 100% 100%, 1700px auto; background-color: #050c19; background-position: center, center 32% }
+}
+@media (max-width: 1020px) {
+  :root { font-size: 16px }
+  .hero p { max-width: 48%; font-size: 1.05rem }
+  .meta { max-width: 48% }
+  .roster, .gear dl { grid-template-columns: 1fr }
+  .runner { grid-template-columns: 26% 1fr }
+  .arm { padding: 1rem }
+  .keys { grid-template-columns: 1fr }
+  .districts { gap: 1rem }
+  .districts li { gap: .45rem }
+}
+@media (max-width: 870px) {
+  header .wrap { gap: 0; flex-wrap: wrap; min-height: 0; padding-top: .85rem }
+  header nav { order: 1; width: 100%; justify-content: space-between; gap: .6rem }
+  header nav a { padding: .9rem 0 }
+  .strip { grid-template-columns: repeat(3, 1fr) }
+  .strip .sprite { height: 118px }
+  .weapons-grid, .districts, .foes, #bosses .foes { grid-template-columns: 1fr }
+  #bosses article { display: grid }
+  #bosses .sprite { height: 100px; margin: 0 }
+  .start { grid-template-columns: 1fr; gap: 1.5rem }
+  .keys { grid-template-columns: 1fr 1fr }
+  .arm { grid-template-columns: 135px 1fr }
+  .hero { background-position: 70% 22%; background-image: linear-gradient(90deg,#050c19 0%,#050c19b8 35%,transparent 74%),url(title.png) }
+}
+@media (max-width: 640px) {
+  header nav { gap: .3rem }
+  header nav a { font-size: clamp(.79rem, 3.55vw, .95rem); padding: .8rem 0 }
+  header nav a:first-child { display: none }
+  .hero {
+    background-image: linear-gradient(0deg,#070d19 0%,#070d19 41%,transparent 78%), url(title.png);
+    background-size: auto, auto clamp(297px, 73vw, 410px);
+    background-position: center, 77% top;
+    background-repeat: no-repeat;
+  }
+  .hero .wrap { padding-block: clamp(156px, 39vw, 230px) 1.2rem }
+  .hero h1 { width: 69%; max-width: 320px }
+  .hero p { max-width: 100%; margin: 1rem 0 1.3rem; font-size: 1rem }
+  .meta { max-width: 100%; font-size: .83rem }
+  .download { justify-content: center; width: 100%; padding: .85rem; font-size: 1rem }
+  .heading { padding-top: 1.8rem }
+  .pick { padding-block: 1.8rem }
+  .section-head { gap: .42rem }
+  .strip { margin-top: 1rem; gap: .6rem }
+  .strip .sprite { height: 77px }
+  .strip strong { font-size: 1rem }
+  .strip small { font-size: .78rem }
+  .runner, .arm, .foes article { grid-template-columns: 31% 1fr; gap: .9rem; padding: .9rem }
+  .runner .sprite { height: 98px }
+  .runner .portrait { background: none; align-self: center }
+  .runner h2, .arm h2 { font-size: 1.42rem }
+  .runner .portrait small { font-size: .75rem }
+  .intro { margin: .9rem 0 1.3rem; font-size: 1rem }
+  .tools input { width: 100% }
+  .jump a, button { padding: .53rem .75rem }
+  .gear dl div { grid-template-columns: 1fr; gap: .12rem }
+  .keys { grid-template-columns: 1fr }
+}
+@media (max-width: 360px) {
+  .wrap, body:not(.index) .content { width: 93% }
+  .brand { font-size: 1.1rem }
+  .runner, .arm, .foes article { gap: .55rem; padding: .7rem }
+  .arm h2 { font-size: 1.23rem }
+  .arm dt, .arm dd, .jump a { font-size: .85rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip .sprite { transition: none }
+  .strip a:hover .sprite, .strip a:focus-visible .sprite { transform: none }
+}

@@ -1,6 +1,6 @@
 name: Windows
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -23,3 +23,28 @@ jobs:
         run: cargo +stable build --release --locked --bins --example frame_times
       - name: Test gameplay and balance
         run: cargo +stable test --release --locked -- --nocapture
+      - name: Build field guide from the game catalogs
+        run: cargo +stable run --release --locked --example guide
+      - name: Package Pages site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/guide
+
+  publish-guide:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish field guide
+        id: deploy
+        uses: actions/deploy-pages@v4
