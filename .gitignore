@@ -1,0 +1,12 @@
+/target/
+/captures/
+/dist/
+*.zip
+/StaticBloom/
+/profile.txt
+*.tmp
+.env
+.env.*
+/.vscode/
+/.idea/
+/verification.local.log

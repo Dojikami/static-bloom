@@ -1,0 +1,25 @@
+name: Windows
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select stable Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - name: Check formatting
+        run: cargo +stable fmt --check
+      - name: Lint game and benchmark
+        run: cargo +stable clippy --release --locked --all-targets -- -D warnings
+      - name: Build Windows executable and frame benchmark
+        run: cargo +stable build --release --locked --bins --example frame_times
+      - name: Test gameplay and balance
+        run: cargo +stable test --release --locked -- --nocapture

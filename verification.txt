@@ -1,0 +1,72 @@
+running 26 tests
+test art::batch::consecutive_primitives_keep_separate_indices ... ok
+test data::tests::weapon_catalog_is_playable ... ok
+test data::tests::campaign_references_valid_content ... ok
+test game::events::attacks_and_cues_coalesce_and_drain_independently ... ok
+test game::progression::tests::pinned_implant_earned_in_draft_is_retired ... ok
+SUNSPOT RMS 0.123
+test sim::checks::victory_and_defeat_wait_for_their_outros ... ok
+test sim::build_tags_respond_to_sales ... ok
+test sim::checks::all_weapons_damage_and_survive_boundaries ... ok
+test sim::checks::boss_is_required_and_cores_are_exclusive ... ok
+test sim::checks::enemy_volleys_and_locked_dashes ... ok
+test sim::checks::dash_shields_and_bloom_clears ... ok
+test game::progression::tests::an_upgrade_can_only_be_accepted_once ... ok
+test profile::earlier_profiles_keep_progress_with_fps_hidden ... ok
+test sim::checks::timeout_recap_stops_damage_and_preserves_last_draft ... ok
+test sim::pause_preserves_countdown_frame ... ok
+test sim::checks::hazards_damage_only_on_discharge ... ok
+test sim::checks::countdown_keeps_all_combat_time_and_allows_positioning ... ok
+test sim::test::economy ... ok
+test sim::checks::market_requires_confirmation_and_cannot_reroll_by_confirming_twice ... ok
+test sim::checks::bounty_ends_and_pays_once ... ok
+test sim::checks::profile_round_trip ... ok
+BUCKSHOT RMS 0.187
+test profile::unsupported_profiles_are_preserved ... ok
+LIVE WIRE RMS 0.134
+LONGSHOT RMS 0.189
+FIREWORK RMS 0.185
+NEEDLER RMS 0.067
+MOON EDGE RMS 0.159
+RED THREAD RMS 0.112
+FAULT LINE RMS 0.233
+LANCER RMS 0.126
+HALO RMS 0.143
+RIPTIDE RMS 0.112
+test sim::checks::replay_is_deterministic ... ok
+STING RMS 0.146
+COLD SNAP RMS 0.102
+test audio::weapon_bank ... ok
+test audio::waveform_levels ... ok
+STREET YUKI   wins 16/16 wave 12.0 kills 2380 level 18 cash 174 hp 100%
+STREET RONIN  wins 16/16 wave 12.0 kills 2386 level 18 cash 174 hp 99%
+STREET BYTE   wins 16/16 wave 12.0 kills 2444 level 18 cash 174 hp 100%
+STREET BRICK  wins 16/16 wave 12.0 kills 2347 level 18 cash 174 hp 100%
+STREET VEX    wins 15/16 wave 11.5 kills 2267 level 17 cash 188 hp 93%
+STREET ECHO   wins 16/16 wave 12.0 kills 2383 level 18 cash 171 hp 99%
+OVERCLOCK YUKI   wins 12/16 wave 11.4 kills 2354 level 17 cash 144 hp 63%
+OVERCLOCK RONIN  wins 14/16 wave 11.0 kills 2331 level 16 cash 147 hp 87%
+OVERCLOCK BYTE   wins 15/16 wave 12.0 kills 2690 level 18 cash 163 hp 91%
+OVERCLOCK BRICK  wins 16/16 wave 12.0 kills 2605 level 18 cash 164 hp 100%
+OVERCLOCK VEX    wins 12/16 wave 10.4 kills 2134 level 15 cash 165 hp 74%
+OVERCLOCK ECHO   wins 16/16 wave 12.0 kills 2661 level 18 cash 175 hp 99%
+FLATLINE YUKI   wins 6/16 wave 9.1 kills 1736 level 13 cash 115 hp 33%
+FLATLINE RONIN  wins 9/16 wave 9.1 kills 1877 level 13 cash 117 hp 55%
+FLATLINE BYTE   wins 6/16 wave 8.1 kills 1543 level 11 cash 104 hp 37%
+FLATLINE BRICK  wins 10/16 wave 9.8 kills 2073 level 14 cash 129 hp 62%
+FLATLINE VEX    wins 3/16 wave 4.7 kills 726 level 7 cash 72 hp 19%
+FLATLINE ECHO   wins 11/16 wave 9.8 kills 2226 level 15 cash 142 hp 65%
+test sim::test::benchmark ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.44s
+
+
+running 1 test
+test fps_counts_real_frame_time ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
